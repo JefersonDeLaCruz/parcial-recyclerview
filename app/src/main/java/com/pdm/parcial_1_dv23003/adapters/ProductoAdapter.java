@@ -58,7 +58,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
             Toast.makeText(v.getContext(), "Seleccionaste: " + p.getNombre(), Toast.LENGTH_SHORT).show();
         });
 
-        // Botón eliminar dentro del item (forma correcta)
+        // Botón eliminar dentro2 del item (forma correcta)
         holder.btnEliminar.setOnClickListener(v -> {
             int pos = holder.getAdapterPosition();
             if (pos == RecyclerView.NO_POSITION) return;
