@@ -5,15 +5,22 @@ public class Producto {
     private String nombre;
     private double precio;
     private String categoria;
-
-    private  int imagen;
-
+    private int imagen;
+    private int stock; // Agregado para la guía de RecyclerView
 
     public Producto(String nombre, double precio, String categoria, int imagen) {
         this.nombre = nombre;
         this.precio = precio;
         this.categoria = categoria;
         this.imagen = imagen;
+        this.stock = 10; // Valor por defecto
+    }
+
+    public Producto(String nombre, double precio, int stock) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.stock = stock;
+        this.categoria = "General";
     }
 
     public Producto() {
@@ -52,11 +59,16 @@ public class Producto {
         this.imagen = imagen;
     }
 
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
     @Override
     public String toString() {
-
-        StringBuilder sb = new StringBuilder(this.nombre);
-        sb.append(" ").append(this.precio).append(" ").append(this.categoria).append(" ");
-        return sb.toString();
+        return nombre + " - $" + precio;
     }
 }

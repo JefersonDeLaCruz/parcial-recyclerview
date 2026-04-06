@@ -1,5 +1,6 @@
 package com.pdm.parcial_1_dv23003;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -32,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private AdapterProducto adapter;
     private ArrayAdapter<Venta> adapterVenta;
     private Button btnAdd;
+    private Button btnRecycler;
     private EditText etCantidad;
     private TextView tvTotal;
     private ArrayAdapter<String> adapterCat;
@@ -61,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
         etCantidad = findViewById(R.id.etCantidad);
         tvTotal = findViewById(R.id.tvTotal);
         spCategorias = findViewById(R.id.spCategorias);
+        btnRecycler = findViewById(R.id.btnRecycler);
     }
 
     private void setupData(){
@@ -109,6 +112,11 @@ public class MainActivity extends AppCompatActivity {
             actualizarTotal();
             Toast.makeText(MainActivity.this, "Producto eliminado", Toast.LENGTH_SHORT).show();
             return true;
+        });
+
+        btnRecycler.setOnClickListener(v -> {
+            Intent intent = new Intent(this, RecyclerActivity.class);
+            startActivity(intent);
         });
     }
 
